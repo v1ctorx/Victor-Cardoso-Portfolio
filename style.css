@@ -69,8 +69,12 @@ body {
   letter-spacing: -0.01em;
   display: flex;
   align-items: baseline;
-  gap: 0;
+  transition: all 0.3s ease;
 }
+.logo:hover{
+  transform: translateY(-5px);
+}
+
 .logo-v { color: var(--accent); }
 .logo-c { color: var(--ink); }
 .logo-dot { color: #e05c38; }
@@ -87,6 +91,13 @@ body {
   gap: 2rem;
   align-items: center;
 }
+
+li {
+  transition: all 0.3s ease;
+}
+li:hover {
+  transform: translateY(-5px);
+}
 .nav-bar a {
   font-size: 13px;
   font-weight: 500;
@@ -96,7 +107,9 @@ body {
   color: var(--ink-2);
   transition: color var(--transition);
 }
-.nav-bar a:hover { color: var(--accent); }
+.nav-bar a:hover { 
+  color: var(--accent); 
+}
 
 .lang-toggle {
   background: none;
