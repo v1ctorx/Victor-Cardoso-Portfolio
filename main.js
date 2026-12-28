@@ -4,7 +4,6 @@
   const langLabel = document.getElementById('langLabel');
   const nav       = document.querySelector('nav');
   const themeBtn  = document.getElementById('themeToggle');
-  const themeIcon = document.getElementById('themeIcon');
   let lang = 'en';
 
   let savedTheme = 'light';
@@ -14,25 +13,17 @@
     console.warn('localStorage unavailable, defaulting to light theme:', e);
   }
   html.setAttribute('data-theme', savedTheme);
-  updateThemeIcon(savedTheme);
+  themeBtn.checked = savedTheme === 'dark';
 
-  themeBtn.addEventListener('click', () => {
-    const current = html.getAttribute('data-theme');
-    const next = current === 'light' ? 'dark' : 'light';
+  themeBtn.addEventListener('change', () => {
+    const next = themeBtn.checked ? 'dark' : 'light';
     html.setAttribute('data-theme', next);
     try {
       localStorage.setItem('theme', next);
     } catch (e) {
       console.warn('Could not persist theme:', e);
     }
-    updateThemeIcon(next);
   });
-
-  function updateThemeIcon(theme) {
-    themeIcon.className = theme === 'dark'
-      ? 'fa-solid fa-sun'
-      : 'fa-solid fa-moon';
-  }
 
   function applyLang(l) {
     lang = l;
@@ -73,7 +64,7 @@
     });
   });
 
-  
+
   try {
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-bar a[href^="#"]');

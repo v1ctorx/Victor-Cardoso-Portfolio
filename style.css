@@ -554,3 +554,84 @@ h1 {
   .lang-toggle { padding: 0.25rem 0.6rem; font-size: 10px; }
   .projects-grid { grid-template-columns: 1fr; }
 }
+
+/*
+  Da Uiverse.io by RiccardoRapelli - https://uiverse.io/RiccardoRapelli/jolly-chicken-91
+  MIT License, Copyright (c) RiccardoRapelli (Riccardo Rapelli)
+*/
+.theme-switch {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 60px;
+  height: 34px;
+  zoom: 0.76; /* cerca de 46 x 26px */
+}
+.theme-switch input { opacity: 0; width: 0; height: 0; }
+.theme-switch .slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background-color: #2196f3;
+  border-radius: 34px;
+  transition: 0.4s;
+  z-index: 0;
+  overflow: hidden;
+}
+.theme-switch .sun-moon {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  left: 4px;
+  bottom: 4px;
+  border-radius: 50%;
+  background-color: yellow;
+  transition: 0.4s;
+}
+.theme-switch input:checked + .slider { background-color: black; }
+.theme-switch input:focus + .slider { box-shadow: 0 0 1px #2196f3; }
+.theme-switch input:checked + .slider .sun-moon {
+  transform: translateX(26px);
+  background-color: white;
+}
+
+.theme-switch .moon-dot { position: absolute; z-index: 4; fill: gray; opacity: 0; transition: 0.4s; }
+.theme-switch input:checked + .slider .moon-dot { opacity: 1; }
+.theme-switch .moon-dot-1 { left: 10px; top: 3px;  width: 6px;  height: 6px; }
+.theme-switch .moon-dot-2 { left: 2px;  top: 10px; width: 10px; height: 10px; }
+.theme-switch .moon-dot-3 { left: 16px; top: 18px; width: 3px;  height: 3px; }
+
+.theme-switch .light-ray { position: absolute; z-index: -1; fill: white; opacity: 10%; }
+.theme-switch .light-ray-1 { left: -8px;  top: -8px;  width: 43px; height: 43px; }
+.theme-switch .light-ray-2 { left: -50%;  top: -50%;  width: 55px; height: 55px; }
+.theme-switch .light-ray-3 { left: -18px; top: -18px; width: 60px; height: 60px; }
+
+.theme-switch .cloud-light,
+.theme-switch .cloud-dark { position: absolute; animation: theme-cloud-move 6s infinite; }
+.theme-switch .cloud-light { fill: #eee; }
+.theme-switch .cloud-dark { fill: #ccc; animation-delay: 1s; }
+.theme-switch .cloud-1 { left: 30px; top: 15px; width: 40px; }
+.theme-switch .cloud-2 { left: 44px; top: 10px; width: 20px; }
+.theme-switch .cloud-3 { left: 18px; top: 24px; width: 30px; }
+.theme-switch .cloud-4 { left: 36px; top: 18px; width: 40px; }
+.theme-switch .cloud-5 { left: 48px; top: 14px; width: 20px; }
+.theme-switch .cloud-6 { left: 22px; top: 26px; width: 30px; }
+
+.theme-switch .stars { transform: translateY(-32px); opacity: 0; transition: 0.4s; }
+.theme-switch input:checked + .slider .stars { transform: translateY(0); opacity: 1; }
+.theme-switch .star { position: absolute; fill: white; transition: 0.4s; animation: theme-star-twinkle 2s infinite; }
+.theme-switch .star-1 { width: 20px; top: 2px;  left: 3px;  animation-delay: 0.3s; }
+.theme-switch .star-2 { width: 6px;  top: 16px; left: 3px; }
+.theme-switch .star-3 { width: 12px; top: 20px; left: 10px; animation-delay: 0.6s; }
+.theme-switch .star-4 { width: 18px; top: 0;    left: 18px; animation-delay: 1.3s; }
+
+@keyframes theme-cloud-move {
+  0%, 100% { transform: translateX(0); }
+  40% { transform: translateX(4px); }
+  80% { transform: translateX(-4px); }
+}
+@keyframes theme-star-twinkle {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.2); }
+  80% { transform: scale(0.8); }
+}
